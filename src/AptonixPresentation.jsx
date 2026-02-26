@@ -10,7 +10,6 @@ import shahzaibHeadshot from "./headshots/shahzaib.png";
 import sofeaHeadshot from "./headshots/sofea.jpg";
 import sukhmanHeadshot from "./headshots/sukhman.png";
 
-import aptamerDendrimerDiagram from "./pics-diagrams/aptamer-dendromere-diagram.png";
 import aptamerDendrimerWhiteBgDiagram from "./pics-diagrams/aptamer-dendromere-whitebg.png";
 import brainDiseaseDiagram from "./pics-diagrams/brain-disease.png";
 import conclusionDiagram from "./pics-diagrams/conclusion-diagram.png";
@@ -31,6 +30,13 @@ const THEME = {
   blueDeep: "#12509A",
   gold: "#E9BD72",
   goldDeep: "#AE8D5D",
+};
+
+const TYPE = {
+  xs: 12,
+  sm: 14,
+  md: 16,
+  lg: 20,
 };
 
 // ─── SVG Icon Components ────────────────────────────────────
@@ -169,7 +175,7 @@ const ProgressBar = ({ current, total }) => (
 const StepHint = ({ step, total }) => (
   <div style={{
     position: "absolute", bottom: 16, right: 24, zIndex: 100,
-    color: "rgba(255,255,255,0.35)", fontSize: 13,
+    color: "rgba(255,255,255,0.35)", fontSize: TYPE.sm,
     fontFamily: "'IBM Plex Mono', monospace",
     letterSpacing: 1,
   }}>
@@ -206,7 +212,7 @@ const Scene = ({ active, children, style = {} }) => (
     display: "flex", flexDirection: "column",
     alignItems: "center", justifyContent: "center",
     opacity: active ? 1 : 0,
-    transform: active ? "scale(1)" : "scale(0.92)",
+    transform: active ? "translateY(0px)" : "translateY(22px)",
     transition: "all 0.8s cubic-bezier(0.4,0,0.2,1)",
     pointerEvents: active ? "auto" : "none",
     padding: "40px 60px",
@@ -227,7 +233,7 @@ const StatCard = ({ number, label, show, delay = 0, color = THEME.blue }) => (
       minWidth: 180,
     }}>
       <div style={{ fontSize: 48, fontWeight: 800, color, lineHeight: 1 }}>{number}</div>
-      <div style={{ fontSize: 14, color: "rgba(255,255,255,0.6)", marginTop: 8, lineHeight: 1.4 }}>{label}</div>
+      <div style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.6)", marginTop: 8, lineHeight: 1.4 }}>{label}</div>
     </div>
   </Reveal>
 );
@@ -243,8 +249,8 @@ const SolutionCard = ({ icon, title, subtitle, show, delay = 0, color = THEME.bl
       display: "flex", flexDirection: "column", alignItems: "center", gap: 8,
     }}>
       <div style={{ fontSize: 36 }}>{icon}</div>
-      <div style={{ fontSize: 14, fontWeight: 700, color }}>{title}</div>
-      <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", lineHeight: 1.3 }}>{subtitle}</div>
+      <div style={{ fontSize: TYPE.sm, fontWeight: 700, color }}>{title}</div>
+      <div style={{ fontSize: TYPE.xs, color: "rgba(255,255,255,0.5)", lineHeight: 1.3 }}>{subtitle}</div>
     </div>
   </Reveal>
 );
@@ -260,11 +266,11 @@ const TimelineItem = ({ month, items, show, delay = 0, side = "left" }) => (
     }}>
       <div style={{
         background: `linear-gradient(135deg, ${THEME.gold}, ${THEME.goldDeep})`,
-        color: "#0a0e1a", fontWeight: 800, fontSize: 13,
+        color: "#0a0e1a", fontWeight: 800, fontSize: TYPE.sm,
         padding: "6px 14px", borderRadius: 8, whiteSpace: "nowrap",
         minWidth: 56, textAlign: "center",
       }}>{month}</div>
-      <div style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", lineHeight: 1.5 }}>
+      <div style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.7)", lineHeight: 1.5 }}>
         {items.map((item, i) => <div key={i}>• {item}</div>)}
       </div>
     </div>
@@ -280,7 +286,7 @@ const BenefitChip = ({ icon, label, show, delay = 0 }) => (
       borderRadius: 12, padding: "14px 20px", minWidth: 220,
     }}>
       <span style={{ fontSize: 28 }}>{icon}</span>
-      <span style={{ fontSize: 14, color: "rgba(255,255,255,0.85)", fontWeight: 500 }}>{label}</span>
+      <span style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.85)", fontWeight: 500 }}>{label}</span>
     </div>
   </Reveal>
 );
@@ -296,7 +302,7 @@ const CurrentSolCard = ({ emoji, title, show, delay = 0 }) => (
       display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8,
     }}>
       <div style={{ fontSize: 32 }}>{emoji}</div>
-      <div style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", fontWeight: 600, lineHeight: 1.3 }}>{title}</div>
+      <div style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.7)", fontWeight: 600, lineHeight: 1.3 }}>{title}</div>
     </div>
   </Reveal>
 );
@@ -382,7 +388,7 @@ const ImagePanel = ({ src, alt, label, show, delay = 0, tint = THEME.blue, width
         />
       </div>
       <div style={{
-        fontSize: 11,
+        fontSize: TYPE.xs,
         color: "rgba(255,255,255,0.62)",
         padding: "8px 10px",
         fontFamily: "'IBM Plex Mono', monospace",
@@ -576,7 +582,7 @@ export default function AptonixPresentation() {
         </Reveal>
         <Reveal show={step >= 1} delay={0.3} direction="up">
           <p style={{
-            fontSize: 16, color: "rgba(25,138,252,0.78)", marginTop: 32,
+            fontSize: TYPE.md, color: "rgba(25,138,252,0.78)", marginTop: 32,
             fontFamily: "'IBM Plex Mono', monospace", letterSpacing: 1,
           }}>
             Early Alzheimer's Detection Through DNA Nanotechnology
@@ -618,8 +624,8 @@ export default function AptonixPresentation() {
                   />
                 </div>
                 <div style={{ fontSize: 24, fontWeight: 700, color: "#fff" }}>{m.name}</div>
-                <div style={{ fontSize: 16, color: "#5BC0EB", fontWeight: 700, marginTop: 4 }}>{m.role}</div>
-                <div style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", marginTop: 8, lineHeight: 1.35 }}>{m.field}</div>
+                <div style={{ fontSize: TYPE.md, color: "#5BC0EB", fontWeight: 700, marginTop: 4 }}>{m.role}</div>
+                <div style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.5)", marginTop: 8, lineHeight: 1.35 }}>{m.field}</div>
               </div>
             </Reveal>
           ))}
@@ -691,8 +697,8 @@ export default function AptonixPresentation() {
               <div key={i} style={{ display: "flex", alignItems: "center" }}>
                 <div style={{ textAlign: "center", padding: "0 20px" }}>
                   <div style={{ width: 14, height: 14, borderRadius: "50%", background: stage.color, margin: "0 auto 8px", boxShadow: `0 0 12px ${stage.color}66` }}/>
-                  <div style={{ fontSize: 15, fontWeight: 700, color: stage.color, whiteSpace: "pre-line" }}>{stage.label}</div>
-                  <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>{stage.sub}</div>
+                  <div style={{ fontSize: TYPE.md, fontWeight: 700, color: stage.color, whiteSpace: "pre-line" }}>{stage.label}</div>
+                  <div style={{ fontSize: TYPE.xs, color: "rgba(255,255,255,0.4)", marginTop: 4 }}>{stage.sub}</div>
                 </div>
                 {i < 2 && (
                   <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 24, padding: "0 8px", animation: "flowArrow 2s ease-in-out infinite" }}>→</div>
@@ -709,7 +715,7 @@ export default function AptonixPresentation() {
           <h2 style={{ fontSize: 42, fontWeight: 800, color: "#D4A84B", marginBottom: 8 }}>
             Disease Progression & Biomarkers
           </h2>
-          <p style={{ fontSize: 15, color: "rgba(255,255,255,0.5)", marginBottom: 36, textAlign: "center" }}>
+          <p style={{ fontSize: TYPE.md, color: "rgba(255,255,255,0.5)", marginBottom: 36, textAlign: "center" }}>
             The hallmarks of Alzheimer's disease at the molecular level
           </p>
         </Reveal>
@@ -729,7 +735,7 @@ export default function AptonixPresentation() {
                 border: `1px solid ${b.color}22`,
               }}>
                 <div style={{ fontSize: 36, marginBottom: 8 }}>{b.emoji}</div>
-                <div style={{ fontSize: 12, fontWeight: 600, color: b.color, whiteSpace: "pre-line", lineHeight: 1.4 }}>{b.title}</div>
+                <div style={{ fontSize: TYPE.sm, fontWeight: 600, color: b.color, whiteSpace: "pre-line", lineHeight: 1.4 }}>{b.title}</div>
               </div>
             </Reveal>
           ))}
@@ -752,7 +758,7 @@ export default function AptonixPresentation() {
               }}>
                 <div style={{ fontSize: 18, fontWeight: 700, color: s.color, marginBottom: 12 }}>{s.emoji} {s.stage}</div>
                 {s.symptoms.map((sym, j) => (
-                  <div key={j} style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 4 }}>{sym}</div>
+                  <div key={j} style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.6)", marginBottom: 4 }}>{sym}</div>
                 ))}
               </div>
             ))}
@@ -772,7 +778,7 @@ export default function AptonixPresentation() {
           <h2 style={{ fontSize: 46, fontWeight: 800, color: "#D4A84B", marginBottom: 8 }}>
             Why is it Important?
           </h2>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", marginBottom: 36, textAlign: "center", maxWidth: 650 }}>
+          <p style={{ fontSize: TYPE.md, color: "rgba(255,255,255,0.5)", marginBottom: 36, textAlign: "center", maxWidth: 650 }}>
             Preventative healthcare for early Alzheimer's detection supports the UN Sustainability Goals
           </p>
         </Reveal>
@@ -790,12 +796,12 @@ export default function AptonixPresentation() {
                   fontSize: 22, fontWeight: 900, color: "#fff",
                 }}>3</div>
                 <div>
-                  <div style={{ fontSize: 16, fontWeight: 700, color: "#4CAF50" }}>Good Health</div>
-                  <div style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>& Well-Being</div>
+                  <div style={{ fontSize: TYPE.md, fontWeight: 700, color: "#4CAF50" }}>Good Health</div>
+                  <div style={{ fontSize: TYPE.xs, color: "rgba(255,255,255,0.5)" }}>& Well-Being</div>
                 </div>
               </div>
               {["Improved quality of life", "Better patient decision-making", "Lower healthcare system burdens", "Reduced institutionalization"].map((item, i) => (
-                <div key={i} style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", padding: "6px 0", borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
+                <div key={i} style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.7)", padding: "6px 0", borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
                   ✦ {item}
                 </div>
               ))}
@@ -814,12 +820,12 @@ export default function AptonixPresentation() {
                   fontSize: 18, fontWeight: 900, color: "#fff",
                 }}>10</div>
                 <div>
-                  <div style={{ fontSize: 16, fontWeight: 700, color: "#E91E63" }}>Reduced</div>
-                  <div style={{ fontSize: 12, color: "rgba(255,255,255,0.5)" }}>Inequalities</div>
+                  <div style={{ fontSize: TYPE.md, fontWeight: 700, color: "#E91E63" }}>Reduced</div>
+                  <div style={{ fontSize: TYPE.xs, color: "rgba(255,255,255,0.5)" }}>Inequalities</div>
                 </div>
               </div>
               {["Financial equity gap", "Healthcare wealth inequality", "Gender-based health inequity", "Rural access barriers"].map((item, i) => (
-                <div key={i} style={{ fontSize: 14, color: "rgba(255,255,255,0.7)", padding: "6px 0", borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
+                <div key={i} style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.7)", padding: "6px 0", borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
                   ✦ {item}
                 </div>
               ))}
@@ -834,7 +840,7 @@ export default function AptonixPresentation() {
           <h2 style={{ fontSize: 42, fontWeight: 800, color: "#D4A84B", marginBottom: 8 }}>
             Current Solutions
           </h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", marginBottom: 32 }}>
+          <p style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.4)", marginBottom: 32 }}>
             Viable individually, but no universal gold standard exists
           </p>
         </Reveal>
@@ -881,10 +887,10 @@ export default function AptonixPresentation() {
               position: "absolute", inset: 0,
               background: "radial-gradient(circle at center, rgba(212,168,75,0.1) 0%, transparent 70%)",
             }}/>
-            <div style={{ fontSize: 16, fontWeight: 700, color: "#D4A84B", position: "relative" }}>
+            <div style={{ fontSize: TYPE.md, fontWeight: 700, color: "#D4A84B", position: "relative" }}>
               ⚠️ Missing: A Universal Gold Standard
             </div>
-            <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginTop: 8, position: "relative", maxWidth: 500 }}>
+            <div style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.5)", marginTop: 8, position: "relative", maxWidth: 500 }}>
               Most methods depend on late-stage pathologies. We need something affordable, sensitive, non-invasive, and able to detect Alzheimer's preclinically.
             </div>
           </div>
@@ -893,7 +899,7 @@ export default function AptonixPresentation() {
 
       {/* ═══ SCENE: PROPOSED SOLUTION ═══ */}
       <Scene active={scene === "solution"}>
-        <Reveal show={scene === "solution"} delay={0.12} direction="scale" style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Reveal show={scene === "solution"} delay={0.12} direction="up" style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <div style={{
             width: 1820,
             height: 980,
@@ -1033,12 +1039,12 @@ export default function AptonixPresentation() {
           <h2 style={{ fontSize: 42, fontWeight: 800, color: "#D4A84B", marginBottom: 6 }}>
             What is Our Plan?
           </h2>
-          <p style={{ fontSize: 14, color: "rgba(255,255,255,0.4)", marginBottom: 28 }}>
+          <p style={{ fontSize: TYPE.md, color: "rgba(255,255,255,0.5)", marginBottom: 28 }}>
             Wet Lab experimentation + Dry Lab computational modelling
           </p>
         </Reveal>
 
-        <div style={{ display: "flex", gap: 32, maxWidth: 850, width: "100%", marginBottom: 28 }}>
+        <div style={{ display: "flex", gap: 32, maxWidth: 980, width: "100%", marginBottom: 22 }}>
           <Reveal show={step >= 31} delay={0.3} direction="left" style={{ flex: 1 }}>
             <div style={{
               background: "rgba(91,192,235,0.06)", border: "1px solid rgba(91,192,235,0.15)",
@@ -1047,7 +1053,7 @@ export default function AptonixPresentation() {
               <div style={{ fontSize: 18, fontWeight: 700, color: "#5BC0EB", marginBottom: 14 }}>🔬 Wet Lab</div>
               {["Prepare aptamer receptor", "Prepare dendrimer scaffold", "Assemble full biosensor", "Validate with electrochem. testing"].map((item, i) => (
                 <div key={i} style={{
-                  fontSize: 13, color: "rgba(255,255,255,0.7)", padding: "8px 0",
+                  fontSize: TYPE.sm, color: "rgba(255,255,255,0.78)", padding: "9px 0",
                   borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.04)" : "none",
                   display: "flex", alignItems: "center", gap: 8,
                 }}>
@@ -1065,7 +1071,7 @@ export default function AptonixPresentation() {
               <div style={{ fontSize: 18, fontWeight: 700, color: "#D4A84B", marginBottom: 14 }}>💻 Dry Lab</div>
               {["Model molecular interactions", "Optimize biosensor binding", "Simulate signal transduction", "3D model assembly"].map((item, i) => (
                 <div key={i} style={{
-                  fontSize: 13, color: "rgba(255,255,255,0.7)", padding: "8px 0",
+                  fontSize: TYPE.sm, color: "rgba(255,255,255,0.78)", padding: "9px 0",
                   borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.04)" : "none",
                   display: "flex", alignItems: "center", gap: 8,
                 }}>
@@ -1076,29 +1082,16 @@ export default function AptonixPresentation() {
           </Reveal>
         </div>
 
-        <div style={{ marginBottom: 18 }}>
-          <ImagePanel
-            src={aptamerDendrimerDiagram}
-            alt="Aptamer dendrimer assembly"
-            label="Component-level assembly visualization"
-            show={step >= 32}
-            delay={0.14}
-            tint="#5BC0EB"
-            width={420}
-            height={120}
-          />
-        </div>
-
         {/* Timeline */}
         <Reveal show={step >= 32} delay={0.1} direction="up">
           <div style={{
-            background: "rgba(255,255,255,0.02)", borderRadius: 18, padding: "24px 28px",
-            border: "1px solid rgba(255,255,255,0.05)", maxWidth: 850, width: "100%",
+            background: "rgba(255,255,255,0.02)", borderRadius: 18, padding: "30px 34px",
+            border: "1px solid rgba(255,255,255,0.05)", maxWidth: 1160, width: "100%",
           }}>
-            <div style={{ fontSize: 16, fontWeight: 700, color: "#D4A84B", marginBottom: 16, textAlign: "center" }}>
+            <div style={{ fontSize: 20, fontWeight: 700, color: "#D4A84B", marginBottom: 22, textAlign: "center" }}>
               📅 Timeline: March — August 2026
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 18 }}>
               {[
                 { month: "MAR–APR", items: ["System modelling", "Literature review", "Order materials"], color: "#5BC0EB" },
                 { month: "MAY–JUN", items: ["Lab experimentation", "Electrode simulation", "Component validation"], color: "#D4A84B" },
@@ -1106,12 +1099,12 @@ export default function AptonixPresentation() {
               ].map((t, i) => (
                 <Reveal key={i} show={step >= 32} delay={0.2 + i * 0.15} direction="up">
                   <div style={{
-                    background: `${t.color}0A`, borderRadius: 12, padding: "14px 16px",
+                    background: `${t.color}0A`, borderRadius: 12, padding: "18px 18px",
                     border: `1px solid ${t.color}22`,
                   }}>
-                    <div style={{ fontSize: 13, fontWeight: 800, color: t.color, marginBottom: 8 }}>{t.month}</div>
+                    <div style={{ fontSize: TYPE.md, fontWeight: 800, color: t.color, marginBottom: 10 }}>{t.month}</div>
                     {t.items.map((item, j) => (
-                      <div key={j} style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", marginBottom: 3 }}>• {item}</div>
+                      <div key={j} style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.72)", marginBottom: 5 }}>• {item}</div>
                     ))}
                   </div>
                 </Reveal>
@@ -1130,7 +1123,7 @@ export default function AptonixPresentation() {
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
             marginBottom: 18,
           }}>
-            Conclusion Diagram
+            Conclusion
           </h2>
         </Reveal>
         <Reveal show={step >= 33} delay={0.24} direction="scale" style={{ width: "100%", flex: 1, display: "flex", justifyContent: "center" }}>
@@ -1191,7 +1184,7 @@ export default function AptonixPresentation() {
             borderRadius: 12,
             background: "rgba(233,189,114,0.12)",
             border: "1px solid rgba(233,189,114,0.34)",
-            fontSize: 17,
+            fontSize: TYPE.md,
             fontWeight: 700,
             color: THEME.gold,
             letterSpacing: 0.4,
@@ -1205,7 +1198,7 @@ export default function AptonixPresentation() {
       {step === 0 && (
         <div style={{
           position: "absolute", bottom: 40, left: "50%", transform: "translateX(-50%)",
-          color: "rgba(255,255,255,0.25)", fontSize: 13,
+          color: "rgba(255,255,255,0.25)", fontSize: TYPE.sm,
           fontFamily: "'IBM Plex Mono', monospace",
           animation: "pulse 2s ease-in-out infinite",
         }}>
