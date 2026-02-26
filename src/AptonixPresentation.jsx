@@ -283,10 +283,10 @@ const BenefitChip = ({ icon, label, show, delay = 0 }) => (
     <div style={{
       display: "flex", alignItems: "center", gap: 12,
       background: "rgba(91,192,235,0.08)", border: "1px solid rgba(91,192,235,0.2)",
-      borderRadius: 12, padding: "14px 20px", minWidth: 220,
+      borderRadius: 14, padding: "18px 24px", minWidth: 300,
     }}>
-      <span style={{ fontSize: 28 }}>{icon}</span>
-      <span style={{ fontSize: TYPE.sm, color: "rgba(255,255,255,0.85)", fontWeight: 500 }}>{label}</span>
+      <span style={{ fontSize: 34 }}>{icon}</span>
+      <span style={{ fontSize: TYPE.md, color: "rgba(255,255,255,0.9)", fontWeight: 600 }}>{label}</span>
     </div>
   </Reveal>
 );
@@ -1015,14 +1015,14 @@ export default function AptonixPresentation() {
       {/* ═══ SCENE: WHY IT WORKS ═══ */}
       <Scene active={scene === "whyworks"}>
         <Reveal show={step >= 25} delay={0.1} direction="up">
-          <h2 style={{ fontSize: 42, fontWeight: 800, color: "#D4A84B", marginBottom: 32 }}>
+          <h2 style={{ fontSize: 46, fontWeight: 800, color: "#D4A84B", marginBottom: 40 }}>
             Why Does This Solution Work?
           </h2>
         </Reveal>
 
         <div style={{
-          display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16,
-          maxWidth: 600,
+          display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22,
+          maxWidth: 980,
         }}>
           <BenefitChip icon="⏱️" label="Earlier Detection" show={step >= 26} delay={0.1} />
           <BenefitChip icon="♻️" label="Environmentally Friendly" show={step >= 27} delay={0.1} />
